@@ -76,7 +76,7 @@ function Get-NodeLatestVersions
             $latestLts = $null
 
             foreach ($item in $nodeVersions) {
-                if ($item.version -match '^v(.+)$') {
+                if ($item.version -match '^v(\d+\.\d+\.\d+)$') {
 
                     $versionString = $Matches[1]
                     $version = [version]$versionString
