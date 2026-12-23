@@ -16,22 +16,20 @@ resources:
         DWord: 1
   - name: Install Scoop
     type: MyCompany.Installer/MyScoop
-    properties:
-      name: Scoop
-      ensure: Present
-  - name: Install Scoop Bucket - versions
+    properties: {}
+  - name: MyScoopBucket - versions
     type: MyCompany.Installer/MyScoopBucket
     properties:
       name: versions
-  - name: Install Scoop Bucket - extras
+  - name: MyScoopBucket - extras
     type: MyCompany.Installer/MyScoopBucket
     properties:
       name: extras
-  - name: Install Scoop Bucket - java
+  - name: MyScoopBucket - java
     type: MyCompany.Installer/MyScoopBucket
     properties:
       name: java
-  - name: Install Scoop Bucket - nerd-fonts
+  - name: MyScoopBucket - nerd-fonts
     type: MyCompany.Installer/MyScoopBucket
     properties:
       name: nerd-fonts
@@ -121,51 +119,35 @@ resources:
       packageName: wiztree
   - name: MyChocolatey
     type: MyCompany.Installer/MyChocolatey
-    properties:
-      name: choco
-      ensure: Present
+    properties: {}
   - name: MyChocolateyPackage - 7zip
     type: MyCompany.Packages/ChocolateyPackage
     properties:
       packageName: 7zip
-      version: latest
-      ensure: Present
   - name: MyChocolateyPackage - adobereader
     type: MyCompany.Packages/ChocolateyPackage
     properties:
       packageName: adobereader
-      version: latest
-      ensure: Present
   - name: MyChocolateyPackage - bulkrenameutility
     type: MyCompany.Packages/ChocolateyPackage
     properties:
       packageName: bulkrenameutility
-      version: latest
-      ensure: Present
   - name: MyChocolateyPackage - notepadplusplus
     type: MyCompany.Packages/ChocolateyPackage
     properties:
       packageName: notepadplusplus
-      version: latest
-      ensure: Present
   - name: MyChocolateyPackage - urlrewrite
     type: MyCompany.Packages/ChocolateyPackage
     properties:
       packageName: urlrewrite
-      version: latest
-      ensure: Present
   - name: MyChocolateyPackage - webdeploy
     type: MyCompany.Packages/ChocolateyPackage
     properties:
       packageName: webdeploy
-      version: latest
-      ensure: Present
   - name: MyChocolateyPackage - winmerge
     type: MyCompany.Packages/ChocolateyPackage
     properties:
       packageName: winmerge
-      version: latest
-      ensure: Present
   - name: WinGetPackage - Fork.Fork
     type: Microsoft.WinGet/Package
     properties:
@@ -198,47 +180,38 @@ resources:
     type: Microsoft.WinGet/Package
     properties:
       id: HP.ImageAssistant
-  # - name: VSComponents
-  #   type: Microsoft.VisualStudio.DSC/VSComponents
-  #   properties:
-  #     includeRecommended: true
-  #     productId: Microsoft.VisualStudio.Product.Enterprise
-  #     vsConfigFile: C:\WaC\resources\visual-studio\enterprise.vsconfig
-  #     channelId: VisualStudio.17.Release
   - name: MyCertificate - CR-PACA
     type: MyCompany.Installer/MyCertificate
     properties:
       Path: C:\WaC\resources\certificates\_.cr-paca.fr.crt
       StoreName: Root
       Location: LocalMachine
-      Ensure: Present
   - name: MyCertificate - AC-PACA
     type: MyCompany.Installer/MyCertificate
     properties:
       Path: C:\WaC\resources\certificates\Autorite de Certification Region SUD Provence-Alpes-Cote d'Azur.crt
       StoreName: Root
       Location: LocalMachine
-      Ensure: Present
   - name: MyWindowsDefenderExclusion - C:\Projets
     type: MyCompany.Installer/MyWindowsDefenderExclusion
     properties:
-      Value: C:\Projets
       Type: Path
+      Value: C:\Projets
   - name: MyWindowsDefenderExclusion - C:\Users\%user%\.dotnet\tools
     type: MyCompany.Installer/MyWindowsDefenderExclusion
     properties:
-      Value: C:\Users\%user%\.dotnet\tools
       Type: Path
+      Value: C:\Users\%user%\.dotnet\tools
   - name: MyWindowsDefenderExclusion - C:\Users\%user%\scoop
     type: MyCompany.Installer/MyWindowsDefenderExclusion
     properties:
-      Value: C:\Users\%user%\scoop
       Type: Path
+      Value: C:\Users\%user%\scoop
   - name: MyNodeVersion - lts
     type: MyCompany.Packages/MyNodeVersion
     properties:
-      ensure: Used
       version: lts
+      ensure: Used
   - name: MyNodeVersion - 18
     type: MyCompany.Packages/MyNodeVersion
     properties:
@@ -246,5 +219,5 @@ resources:
   - name: MyHosts - PACA
     type: MyCompany.Installer/MyHosts
     properties:
-      name: PACA
       path: C:\WaC\resources\hosts
+      name: PACA

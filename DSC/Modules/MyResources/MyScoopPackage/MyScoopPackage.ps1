@@ -74,7 +74,7 @@ function Test-ResourceState {
     param($InputObject)
 
     $currentState = Get-ResourceState -InputObject $InputObject
-    $desiredEnsure = $InputObject.ensure
+    $desiredEnsure = $InputObject.ensure ?? 'Present'
 
     $currentState._inDesiredState = ($currentState.ensure -eq $desiredEnsure)
 
@@ -86,8 +86,9 @@ function Set-ResourceState {
     param($InputObject)
 
     $pkgName = $InputObject.packageName
+    $desiredEnsure = $InputObject.ensure ?? 'Present'
 
-    if ($InputObject.ensure -eq 'Absent') {
+    if ($desiredEnsure -eq 'Absent') {
         scoop "uninstall" $pkgName
         return
     }

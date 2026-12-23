@@ -44,7 +44,7 @@ function Get-ResourceState {
     $isInstalled = Test-ScoopInstalled
 
     $state = @{
-        name   = $InputObject.name
+        name   = 'Scoop'
         ensure = if ($isInstalled) { 'Present' } else { 'Absent' }
     }
     
@@ -55,7 +55,7 @@ function Test-ResourceState {
     param($InputObject)
 
     $currentState = Get-ResourceState -InputObject $InputObject
-    $desiredEnsure = $InputObject.ensure
+    $desiredEnsure = $InputObject.ensure ?? 'Present'
 
     $inDesiredState = ($currentState.ensure -eq $desiredEnsure)
 

@@ -33,7 +33,7 @@ function Get-ResourceState {
 function Test-ResourceState {
     param($InputObject)
     $currentState = Get-ResourceState -InputObject $inputObject
-    $desiredEnsure = $InputObject.ensure
+    $desiredEnsure = $InputObject.ensure ?? 'Present'
 
     $inDesiredState = ($currentState.ensure -eq $desiredEnsure) 
 

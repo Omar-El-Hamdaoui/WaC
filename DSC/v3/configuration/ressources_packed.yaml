@@ -13,95 +13,54 @@
 - name: Install Scoop
   type: MyCompany.Installer/MyScoop
   properties:
-    - name: Scoop
-      ensure: Present
 
-- name: MyScoopBucket - [BucketName]
-  type: MyResources/MyScoopBucket
+- name: MyScoopBucket - [name]
+  type: MyCompany.Installer/MyScoopBucket
   properties:
-    - BucketName: versions
-      ensure: Present
-    - BucketName: extras
-      ensure: Present
-    - BucketName: java
-      ensure: Present
-    - BucketName: nerd-fonts
-      ensure: Present
+    - name: versions
+    - name: extras
+    - name: java
+    - name: nerd-fonts
 
 - name: Scoop Package - [packageName]
   type: MyCompany.Packages/MyScoopPackage
   properties:
     - packageName: dotnet-sdk
-      ensure: Present
     - packageName: dotnet3-sdk
-      ensure: Present
     - packageName: dotnet5-sdk
-      ensure: Present
     - packageName: dotnet6-sdk
-      ensure: Present
     - packageName: dotnet8-sdk
-      ensure: Present
     - packageName: temurin-lts-jdk
-      ensure: Present
     - packageName: gh
-      ensure: Present
     - packageName: git
-      ensure: Present
     - packageName: nuget
-      ensure: Present
     - packageName: nvm
-      ensure: Present
     - packageName: oh-my-posh
-      ensure: Present
     - packageName: terraform
-      ensure: Present
     - packageName: CascadiaCode-NF-Mono
-      ensure: Present
     - packageName: FiraCode-NF
-      ensure: Present
     - packageName: baretail
-      ensure: Present
     - packageName: mockoon
-      ensure: Present
     - packageName: nuget-package-explorer
-      ensure: Present
     - packageName: paint.net
-      ensure: Present
     - packageName: postman
-      ensure: Present
     - packageName: vlc
-      ensure: Present
     - packageName: wiztree
-      ensure: Present
 
 - name: MyChocolatey
   type: MyCompany.Installer/MyChocolatey
   properties:
 
-- name: MyChocolateyPackage - [PackageName]
+- name: MyChocolateyPackage - [packageName]
   type: MyCompany.Packages/ChocolateyPackage
   properties:
-    - PackageName: 7zip
-      ensure: Present
-      version: latest
-    - PackageName: adobereader
-      ensure: Present
-      version: latest
-    - PackageName: bulkrenameutility
-      ensure: Present
-      version: latest
-    - PackageName: notepadplusplus
-      ensure: Present
-      version: latest
-    - PackageName: urlrewrite
-      ensure: Present
-      version: latest
-    - PackageName: webdeploy
-      ensure: Present
-      version: latest
-    - PackageName: winmerge
-      ensure: Present
-      version: latest
+    - packageName: 7zip
+    - packageName: adobereader
+    - packageName: bulkrenameutility
+    - packageName: notepadplusplus
+    - packageName: urlrewrite
+    - packageName: webdeploy
+    - packageName: winmerge
 
 - name: WinGetPackage - [id]
   type: Microsoft.WinGet/Package
@@ -130,12 +89,11 @@
       Path: C:\WaC\resources\certificates\_.cr-paca.fr.crt
       StoreName: Root
       Location: LocalMachine
-      Ensure: Present
+
     - resourceName: AC-PACA
       Path: C:\WaC\resources\certificates\Autorite de Certification Region SUD Provence-Alpes-Cote d'Azur.crt
       StoreName: Root
       Location: LocalMachine
-      Ensure: Present
 
 - name: MyWindowsDefenderExclusion - [Value]
   type: MyCompany.Installer/MyWindowsDefenderExclusion

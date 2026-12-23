@@ -50,7 +50,7 @@ function Get-ResourceState {
     param($InputObject)
     
     $packageName = $InputObject.packageName
-    $desiredVersion = $InputObject.version
+    $desiredVersion = $InputObject.version ?? 'latest'
 
     $pkgInfo = Get-ChocolateyPackageInfo -PackageName $packageName
     $latestVersion = Get-LatestVersion -PackageName $packageName
@@ -83,8 +83,10 @@ function Test-ResourceState {
     param($InputObject)
 
     $currentState = Get-ResourceState -InputObject $InputObject
+    $desiredEnsure = $InputObject.ensure ?? 'Present'
+    $desiredVersion = $InputObject.version ?? 'latest'
 
-    if ($InputObject.ensure -eq 'Absent') {
+    if ($desiredEnsure -eq 'Absent') {
         $currentState._inDesiredState = ($currentState.ensure -eq 'Absent')
         return $currentState
     }
@@ -94,7 +96,7 @@ function Test-ResourceState {
         return $currentState
     }
 
-    if ($InputObject.version -eq 'latest') {
+    if ($desiredVersion -eq 'latest') {
         $currentState._inDesiredState =
         ($currentState.installedVersion -eq $currentState.latestVersion)
 
@@ -102,7 +104,7 @@ function Test-ResourceState {
     }
 
     $currentState._inDesiredState =
-    ($currentState.installedVersion -eq $InputObject.version)
+    ($currentState.installedVersion -eq $desiredVersion)
 
     return $currentState
 }
@@ -117,8 +119,8 @@ function Set-ResourceState {
     }
 
     $pkgName = $InputObject.packageName
-    $desiredEnsure = $InputObject.ensure
-    $desiredVersion = $InputObject.version
+    $desiredEnsure = $InputObject.ensure ?? 'Present'
+    $desiredVersion = $InputObject.version ?? 'latest'
 
     if ($desiredEnsure -eq 'Present') {
         if ($desiredVersion -ne 'latest') {

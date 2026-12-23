@@ -63,7 +63,7 @@ function Test-ResourceState {
     param($InputObject)
 
     $currentState = Get-ResourceState -InputObject $InputObject
-    $desiredEnsure = $InputObject.ensure
+    $desiredEnsure = $InputObject.ensure ?? 'Present'
 
     if ($desiredEnsure -eq 'Absent') {
         $currentState._inDesiredState = $currentState.ensure -eq 'Absent'
@@ -99,7 +99,7 @@ function Set-ResourceState {
         return
     }
 
-    $ensure = $InputObject.ensure
+    $ensure = $InputObject.ensure ?? 'Present'
 
     if ($ensure -eq 'Absent') {
         & nvm uninstall $testResult.currentVersion
